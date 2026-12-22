@@ -6,187 +6,93 @@
 <title>Solstice Studio — Impossible to Ignore</title>
 <meta name="description" content="Solstice Studio is a creative design agency. Brands, campaigns, and websites that are impossible to ignore.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FFF6EC'/><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFC53D'/><stop offset='.5' stop-color='%23FF6B2C'/><stop offset='1' stop-color='%23F53D7A'/></linearGradient></defs><circle cx='32' cy='38' r='18' fill='url(%23s)'/><rect x='10' y='50' width='44' height='6' rx='3' fill='%23241333'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cream:#FFF6EC; --orange:#FF6B2C; --pink:#F53D7A; --purple:#3B1E5E; --yellow:#FFC53D; --ink:#241333;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:1.05rem;line-height:1.65;overflow-x:hidden}
-h1,h2,h3{font-family:'Syne',sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
-.outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
-.squiggle{position:relative;white-space:nowrap}
-.squiggle svg{position:absolute;left:0;bottom:-.35em;width:100%;height:.5em}
-
-/* nav */
-header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:3px solid var(--ink)}
-nav{max-width:1140px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.wordmark{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
-.sun-dot{width:1.3rem;height:1.3rem;border-radius:50%;background:conic-gradient(var(--orange),var(--pink),var(--yellow),var(--orange));flex:none}
-.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;font-weight:600;font-size:.95rem}
-.nav-links a:hover{color:var(--pink)}
-.btn{display:inline-block;background:var(--ink);color:var(--cream);text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;padding:.8rem 2rem;border-radius:999px;border:3px solid var(--ink);transition:.15s}
-.btn:hover{background:var(--pink);border-color:var(--pink)}
-.nav-toggle{display:none;background:var(--yellow);border:3px solid var(--ink);border-radius:8px;font:inherit;font-weight:700;color:var(--ink);padding:.3rem .8rem;cursor:pointer}
-
-/* hero */
-.hero{position:relative;padding:6rem 0 7rem;text-align:center;overflow:hidden}
-.sun{position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);width:560px;height:560px;border-radius:50%;background:conic-gradient(from 20deg,var(--orange),var(--yellow),var(--pink),var(--orange));opacity:.9;filter:blur(2px)}
-.hero .wrap{position:relative}
-.hero .eyebrow{display:inline-block;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:.4rem 1.3rem;font-weight:600;font-size:.9rem;transform:rotate(-2deg);margin-bottom:2rem}
-.hero h1{font-size:clamp(3rem,10.5vw,7.6rem);text-transform:uppercase}
-.hero h1 .o{display:block}
-.hero h1 .fill-pink{color:var(--pink)}
-.hero p{max-width:44ch;margin:3.2rem auto 2.6rem;font-size:1.15rem;font-weight:500}
-
-/* marquee */
-.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:1rem 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-.marquee div{white-space:nowrap;font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:.06em}
-.marquee span{margin-right:2.5rem}
-.marquee .star{color:var(--yellow)}
-
-/* work */
-.work{padding:5.5rem 0}
-.work h2{font-size:clamp(2.4rem,7vw,4.6rem);text-transform:uppercase;margin-bottom:.6rem}
-.work h2 em{font-style:normal;color:var(--orange)}
-.work .lede{max-width:52ch;margin-bottom:3.5rem;font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.card{border:3px solid var(--ink);padding:2rem 1.7rem 1.7rem;background:#fff;box-shadow:8px 8px 0 var(--ink);transition:transform .15s}
-.card:nth-child(odd){transform:rotate(-1.3deg)}
-.card:nth-child(even){transform:rotate(1.2deg)}
-.card:hover{transform:rotate(0) translateY(-4px)}
-.card .chip{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:1.1rem;border:2px solid var(--ink)}
-.card:nth-child(3n+1) .chip{background:var(--yellow)}
-.card:nth-child(3n+2) .chip{background:var(--pink);color:var(--cream)}
-.card:nth-child(3n) .chip{background:var(--orange);color:var(--cream)}
-.card h3{font-size:1.5rem;margin-bottom:.6rem}
-.card p{font-size:.95rem}
-.card .kind{display:block;margin-top:1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
-
-/* quote */
-.quote{background:var(--purple);color:var(--cream);padding:6rem 0;text-align:center}
-.quote blockquote{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.7rem,5vw,3rem);line-height:1.15;max-width:24ch;margin:0 auto 1.6rem;text-transform:uppercase}
-.quote blockquote em{font-style:normal;color:var(--yellow)}
-.quote cite{font-style:normal;font-weight:600;font-size:.95rem}
-
-/* contact cta */
-.contact{position:relative;padding:7rem 0 8rem;text-align:center;overflow:hidden}
-.contact .sun2{position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:conic-gradient(from 200deg,var(--pink),var(--orange),var(--yellow),var(--pink));opacity:.85}
-.contact .wrap{position:relative}
-.contact h2{font-size:clamp(2.6rem,9vw,6rem);text-transform:uppercase;margin-bottom:1.4rem}
-.contact p{max-width:40ch;margin:0 auto 2.6rem;font-weight:500;font-size:1.1rem}
-.contact .btn{background:var(--pink);border-color:var(--ink);font-size:1.15rem;padding:1rem 2.8rem}
-.contact .btn:hover{background:var(--ink)}
-
-/* footer */
-footer{background:var(--ink);color:var(--cream);padding:3.5rem 0 2.5rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
-footer .wordmark{color:var(--cream)}
-.foot-links{list-style:none;display:flex;gap:1.7rem;flex-wrap:wrap}
-.foot-links a{text-decoration:none;font-weight:600;font-size:.92rem}
-.foot-links a:hover{color:var(--yellow)}
-footer address{font-style:normal;font-size:.92rem;line-height:1.8}
-footer small{display:block;width:100%;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--purple);font-size:.85rem;text-align:center}
-
-/* 3D — the sun revolves; work cards pivot in space on hover */
-::selection{background:var(--pink);color:var(--cream)}
-.sun{animation:sunspin 45s linear infinite}
-@keyframes sunspin{
-  from{transform:translateX(-50%) rotate(0deg)}
-  to{transform:translateX(-50%) rotate(360deg)}
-}
-.cards{perspective:1100px}
-.card:hover{transform:rotate(0) translateY(-4px) rotateX(4deg) rotateY(-4deg)}
-
-@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.cards{grid-template-columns:1fr}}
-@media (max-width:767px){
-  .nav-toggle{display:block}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:1.2rem 1.5rem 1.6rem;gap:1.1rem;border-bottom:3px solid var(--ink)}
-  .nav-links.open{display:flex}
-  .sun{width:380px;height:380px;bottom:-190px}
-}
-</style>
+<link rel="preload" href="Anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
 </head>
-<body>
+<body id="top">
 
+<div class="opening">
 <header>
   <nav aria-label="Main">
-    <a class="wordmark" href="#"><span class="sun-dot" aria-hidden="true"></span>Solstice</a>
+    <a class="wordmark" href="#">Solstice<span aria-hidden="true">✳</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="nav-links" id="menu">
       <li><a href="#work">Work</a></li>
       <li><a href="manifesto.html">Manifesto</a></li>
       <li><a href="#words">Kind words</a></li>
-      <li><a class="btn" href="#contact">Start a project</a></li>
-    </ul>
+      </ul>
+    <a class="btn" href="#contact">Start a project<span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="sun" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow">Creative studio · est. 2021 · fully booked until we like you</span>
-      <h1>
-        <span class="o outline">Impossible</span>
-        <span class="o">to <span class="fill-pink squiggle">ignore<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 Q 12,2 25,12 T 50,12 T 75,12 T 100,12 T 125,12 T 150,12 T 175,12 T 200,12" fill="none" stroke="#FFC53D" stroke-width="5" stroke-linecap="round"/></svg></span>.</span>
-      </h1>
-      <p>Solstice is the studio brands call when "clean and minimal" stopped getting them noticed. We make identities, campaigns, and websites with a pulse.</p>
-      <a class="btn" href="#work">See the proof</a>
+<section class="hero">
+    <div class="pitch">
+      <p class="label">Creative Design Studio</p>
+      <h1><span>We make</span> <span>brands</span> <span>impossible</span> <span>to ignore.</span></h1>
+      <a class="tag web" href="#work">Web design</a>
+      <a class="tag identity" href="#work">Identity</a>
+    </div>
+    <div class="base">
+      <p>Solstice Studio designs identities,<br> campaigns and websites with a pulse.</p>
+      <a class="btn lime" href="#work">See the work　↓</a>
+      <svg aria-hidden="true" class="mascot" width="146" height="140" viewBox="-75 -75 150 150"><path d="M70.00,0.00 43.47,11.65 60.62,35.00 31.82,31.82 35.00,60.62 11.65,43.47 0.00,70.00 -11.65,43.47 -35.00,60.62 -31.82,31.82 -60.62,35.00 -43.47,11.65 -70.00,0.00 -43.47,-11.65 -60.62,-35.00 -31.82,-31.82 -35.00,-60.62 -11.65,-43.47 -0.00,-70.00 11.65,-43.47 35.00,-60.62 31.82,-31.82 60.62,-35.00 43.47,-11.65Z" stroke="#fff3db" stroke-width="5" stroke-linejoin="round" fill="#ff783f"/><path d="M-25 10Q0 46 25 10" fill="none" stroke="#17271e" stroke-width="6" stroke-linecap="round"/><g fill="#17271e"><ellipse cx="-14" cy="-10" rx="6" ry="13"/><ellipse cx="14" cy="-10" rx="6" ry="13"/></g></svg>
     </div>
   </section>
-
-  <div class="marquee" id="services" aria-label="Services">
-    <div>
-      <span>Brand identity</span><span class="star">✶</span><span>Web design</span><span class="star">✶</span><span>Campaigns</span><span class="star">✶</span><span>Naming</span><span class="star">✶</span><span>Packaging</span><span class="star">✶</span><span>Brand identity</span><span class="star">✶</span><span>Web design</span><span class="star">✶</span><span>Campaigns</span><span class="star">✶</span><span>Naming</span>
-    </div>
+</div>
+<main>
+  <section class="about">
+    <div class="face" aria-hidden="true"><i></i><i></i></div>
+    <p class="label">Who we are</p>
+    <h2>Solstice is the studio brands call when “clean and minimal” stopped getting them noticed. We make identities, campaigns, and websites with a pulse.</h2>
+    <a class="btn" href="manifesto.html">Our manifesto <span aria-hidden="true">↗</span></a>
+  </section>
+  <div class="marquee" id="services">
+    <div><span>Brand identity <b>✳</b></span><span>Web design <b>✳</b></span><span>Campaigns <b>✳</b></span><span>Naming <b>✳</b></span><span>Packaging <b>✳</b></span></div>
+    <div aria-hidden="true"><span>Brand identity <b>✳</b></span><span>Web design <b>✳</b></span><span>Campaigns <b>✳</b></span><span>Naming <b>✳</b></span><span>Packaging <b>✳</b></span></div>
   </div>
-
   <section class="work" id="work">
     <div class="wrap">
       <h2>Selected <em>work</em></h2>
-      <p class="lede">Nine brands, nine completely different answers. The only thing our projects share is that you're reading about them.</p>
+      <p class="lede">Six brands, six completely different answers. The only thing our projects share is that you're reading about them.</p>
       <div class="cards">
-        <article class="card">
+        <article class="card art0">
+          <div class="poster" aria-hidden="true"><strong>Lumora</strong></div>
           <span class="chip">Wellness app</span>
           <h3>Lumora</h3>
           <p>A mental-wellness companion wrapped in sunrise light — empathetic AI, mood insights, and a glow you can feel through the screen.</p>
           <span class="kind">Identity · Product site</span>
         </article>
-        <article class="card">
+        <article class="card art1">
+          <div class="poster" aria-hidden="true"><strong>TerraBrew</strong></div>
           <span class="chip">Roastery</span>
           <h3>TerraBrew</h3>
           <p>Hand-stamped craft energy for a Portland roastery — dashed borders, crest and all. Subscriptions up 3× since.</p>
           <span class="kind">Brand · E-commerce</span>
         </article>
-        <article class="card">
+        <article class="card art2">
+          <div class="poster" aria-hidden="true"><strong>AeroFit</strong></div>
           <span class="chip">Apparel drop</span>
           <h3>AeroFit</h3>
           <p>A volt-green drop page that shouts in italics. Drop 07 sold out before the countdown hit zero.</p>
           <span class="kind">Campaign · Web</span>
         </article>
-        <article class="card">
+        <article class="card art3">
+          <div class="poster" aria-hidden="true"><strong>drift</strong></div>
           <span class="chip">Sleep app</span>
           <h3>drift</h3>
           <p>Starfields, glowing orbs, and a lowercase voice you instinctively whisper back to. 4.8★ on both stores.</p>
           <span class="kind">Product design · Web</span>
         </article>
-        <article class="card">
+        <article class="card art4">
+          <div class="poster" aria-hidden="true"><strong>Bluewave</strong></div>
           <span class="chip">Fintech</span>
           <h3>Bluewave</h3>
           <p>Banking that explains itself, with waves doing the wayfinding. 2.1M members and a zero-fee pledge in writing.</p>
           <span class="kind">Brand system · Web</span>
         </article>
-        <article class="card">
+        <article class="card art5">
+          <div class="poster" aria-hidden="true"><strong>Atlas Air</strong></div>
           <span class="chip">Airline sale</span>
           <h3>Atlas Air</h3>
           <p>Boarding-pass cards, dashed flight paths, wanderlust with a deadline. Their biggest sale weekend ever.</p>
@@ -204,7 +110,7 @@ footer small{display:block;width:100%;margin-top:2rem;padding-top:1.4rem;border-
   </section>
 
   <section class="contact" id="contact">
-    <div class="sun2" aria-hidden="true"></div>
+    <svg aria-hidden="true" class="mascot" width="146" height="140" viewBox="-75 -75 150 150"><path d="M70.00,0.00 43.47,11.65 60.62,35.00 31.82,31.82 35.00,60.62 11.65,43.47 0.00,70.00 -11.65,43.47 -35.00,60.62 -31.82,31.82 -60.62,35.00 -43.47,11.65 -70.00,0.00 -43.47,-11.65 -60.62,-35.00 -31.82,-31.82 -35.00,-60.62 -11.65,-43.47 -0.00,-70.00 11.65,-43.47 35.00,-60.62 31.82,-31.82 60.62,-35.00 43.47,-11.65Z" stroke="#fff3db" stroke-width="5" stroke-linejoin="round" fill="#ff783f"/><path d="M-25 10Q0 46 25 10" fill="none" stroke="#17271e" stroke-width="6" stroke-linecap="round"/><g fill="#17271e"><ellipse cx="-14" cy="-10" rx="6" ry="13"/><ellipse cx="14" cy="-10" rx="6" ry="13"/></g></svg>
     <div class="wrap">
       <h2>Your turn<span class="outline">?</span></h2>
       <p>Tell us what you're building and what's in the way. We take on six new brands a year — and we pick loud.</p>
@@ -215,26 +121,16 @@ footer small{display:block;width:100%;margin-top:2rem;padding-top:1.4rem;border-
 
 <footer>
   <div class="wrap">
-    <a class="wordmark" href="#"><span class="sun-dot" aria-hidden="true"></span>Solstice</a>
+    <a class="wordmark" href="#">Solstice<span aria-hidden="true">✳</span></a>
     <address>
       Solstice Studio<br>
       Loft 3, 88 Cannery Row, Lisbon &amp; remote everywhere<br>
       hello@solstice.example
     </address>
-    <ul class="foot-links">
-      <li><a href="#">Instagram</a></li>
-      <li><a href="#">Dribbble</a></li>
-      <li><a href="#">Are.na</a></li>
-      <li><a href="#">Newsletter</a></li>
-    </ul>
+    <a href="#top">Back to top ↑</a>
     <small>© 2026 Solstice Studio — a WAYYSTAR Technologies concept</small>
   </div>
 </footer>
 
-<script>
-const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');
-t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
-m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('open');t.setAttribute('aria-expanded','false')}});
-</script>
 </body>
 </html>
